@@ -13,7 +13,7 @@ ARCH_FLAGS_LD := \
 
 ARCH_SCRIPT_LD := linker/i386.ld
 
-ARCH_SRC_C := $(shell find arch/i386 -name '*.c')
-ARCH_SRC_ASM := $(shell find arch/i386 -name '*.asm')
+ARCH_SRC_C := $(shell find src/arch/i386 -name '*.c')
+ARCH_SRC_ASM := $(shell find src/arch/i386 -name '*.asm')
 
 QEMU := qemu-system-i386

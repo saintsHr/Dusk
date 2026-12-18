@@ -1,5 +1,5 @@
 NAME := dusk
-ARCHS := $(patsubst arch/%/Makefile,%,$(wildcard arch/*/Makefile))
+ARCHS := $(patsubst src/arch/%/Makefile,%,$(wildcard src/arch/*/Makefile))
 
 ifndef ARCH
 $(error ARCH not specified. Usage: make ARCH=<architecture> [rules]. Available: $(ARCHS))
@@ -12,7 +12,7 @@ endif
 BUILD := build/$(ARCH)
 ISODIR := $(BUILD)/iso
 
-include arch/$(ARCH)/Makefile
+include src/arch/$(ARCH)/Makefile
 
 CC := $(ARCH_CC)
 AS := $(ARCH_AS)
@@ -30,12 +30,10 @@ FLAGS_LD := \
 	-nostdlib -ffreestanding
 
 SRC_C := \
-	$(shell find kernel -name '*.c') \
-	$(shell find drivers -name '*.c') \
-	$(shell find lib -name '*.c') \
-	$(ARCH_SRC_C)
+    $(shell find src -name '*.c')
+
 SRC_ASM := \
-	$(ARCH_SRC_ASM)
+    $(shell find src/arch/$(ARCH) -name '*.asm')
 
 OBJ := $(SRC_C:%.c=$(BUILD)/%.c.o) $(SRC_ASM:%.asm=$(BUILD)/%.asm.o)
 DEP := $(OBJ:.o=.d)
