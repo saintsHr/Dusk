@@ -71,7 +71,7 @@ $(KERNEL_ISO): $(KERNEL_ELF) boot/grub.cfg
 
 bear:
 	@echo "  BEAR  compile_commands.json"
-	@bear --output compile_commands.json -- \
+	@bear --output build/compile_commands.json -- \
 		$(MAKE) --no-print-directory ARCH=$(ARCH) -B all
 
 run: $(KERNEL_ISO)
