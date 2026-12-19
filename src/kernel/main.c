@@ -1,6 +1,6 @@
 #include "kernel/main.h"
-#include "arch/i386/timer/pit.h"
 #include "kernel/console/console.h"
+#include "kernel/time/time.h"
 #include "lib/std/stddef.h"
 
 __attribute__((noreturn))
@@ -9,8 +9,7 @@ static void kernel_hang() {
 }
 
 void kernel_init(void) {
-    pit_init(100);
-
+    time_init();
     vga_init();
     console_init();
 

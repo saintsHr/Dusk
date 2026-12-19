@@ -29,9 +29,14 @@ static uint16_t calculate_divisor(usize_t frequency);
 static void pit_tick(interrupt_context_t *ctx);
 
 void pit_init(usize_t frequency) {
+    ticks_ = 0;
+    current_frequency_ = 0;
+
     irq_install_routine(0, pit_tick);
+
     io_outb(PIT_PORT_COMMAND, PIT_COMMAND_BYTE);
     pit_set_frequency(frequency);
+
     pic_unmask(0);
 }
 
